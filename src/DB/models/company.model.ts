@@ -15,7 +15,7 @@ export class Company implements ICompany {
 
     @Prop({ type: String })
     address: string;
-    
+
     @Prop({ type: [Types.ObjectId] })
     HRs: Types.ObjectId[];
 
@@ -42,6 +42,10 @@ export class Company implements ICompany {
 
     @Prop({ type: Number })
     numberOfEmployees: number;
+
+
+    @Prop({ type: Types.ObjectId, ref: 'User', required: true })
+    owner: Types.ObjectId;
 
 
 }

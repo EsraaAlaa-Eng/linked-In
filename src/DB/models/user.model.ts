@@ -130,9 +130,9 @@ export class User implements IUser {
 
     @Prop({ type: String })
     profilePicture: string
-    
+
     @Prop({ type: String })
-    coverPicture?: string ;
+    coverPicture?: string;
 
 
 
@@ -162,15 +162,34 @@ userSchema.pre('save', async function (next) {
 
 
 // hash on phone number before save to db
-userSchema.post(["findOne","findOne"], function (doc) {
 
+// userSchema.post(["findOne","findOne"], function (doc) {
+
+//     if (!doc?.phoneNumber) return;
+//     try {
+//         const phoneObj = JSON.parse(doc.phoneNumber);
+//         doc.phoneNumber = decryptEncryptedPhoneSync(
+//             phoneObj.iv,
+//             phoneObj.encryptedData
+//         );
+//     } catch (err) {
+//         console.log("decrypt error:", err);
+//     }
+// });
+
+userSchema.post(["findOne", "findOne"], function (doc) {
     if (!doc?.phoneNumber) return;
+
+    if (typeof doc.phoneNumber === 'string' && !doc.phoneNumber.includes('{')) return;
+
     try {
         const phoneObj = JSON.parse(doc.phoneNumber);
-        doc.phoneNumber = decryptEncryptedPhoneSync(
-            phoneObj.iv,
-            phoneObj.encryptedData
-        );
+        if (phoneObj?.iv && phoneObj?.encryptedData) {
+            doc.phoneNumber = decryptEncryptedPhoneSync(
+                phoneObj.iv,
+                phoneObj.encryptedData
+            );
+        }
     } catch (err) {
         console.log("decrypt error:", err);
     }

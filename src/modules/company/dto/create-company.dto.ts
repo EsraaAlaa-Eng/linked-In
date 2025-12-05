@@ -14,8 +14,7 @@ class FileDto {
 }
 
 export class CreateCompanyDto implements Partial<ICompany> {
-    @IsMongoId()
-    companyId: Types.ObjectId;
+ 
 
     @IsString()
     companyName: string;

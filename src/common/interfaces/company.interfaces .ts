@@ -10,6 +10,7 @@ export interface ICompany {
     address: string;
     numberOfEmployees: number;
     email: string;
+    owner: Types.ObjectId;
 
     logo: {
         secure_url: string;
